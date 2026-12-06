@@ -87,6 +87,7 @@ Setelah aplikasi dijalankan, pengguna dapat memilih menu berikut:
                                                   transaksi penyewaan.
 
   `0`                     Keluar                  Menutup aplikasi.
+
   -----------------------------------------------------------------------
 
 ## Data Awal dan Penyimpanan
