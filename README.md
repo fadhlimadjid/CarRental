@@ -63,6 +63,7 @@ Perintah tersebut akan mengompilasi seluruh file Java ke direktori
 
   `make clean`                        Menghapus direktori hasil kompilasi
                                       (`dist/`).
+
   -----------------------------------------------------------------------
 
 ## Alur Menu
