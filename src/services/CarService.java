@@ -3,6 +3,9 @@ package services;
 import java.util.ArrayList;
 import java.util.List;
 import models.Car;
+import models.MPV;
+import models.SUV;
+import models.Sedan;
 
 public class CarService {
 
@@ -10,6 +13,13 @@ public class CarService {
 
     public CarService() {
         this.cars = new ArrayList<>();
+    }
+
+    public void initializeCars() {
+        addCar(new Sedan("Toyota", "Camry", "D 1234 ABC"));
+        addCar(new SUV("Honda", "CR-V", "D 5678 XYZ"));
+        addCar(new MPV("Mitsubishi", "Xpander", "D 9012 DEF"));
+        addCar(new Sedan("Honda", "Civic", "D 3456 GHI"));
     }
 
     public boolean isLicensePlateRegistered(String licensePlate) {

@@ -55,13 +55,12 @@ public class RentalService {
         return null;
     }
 
-    public void returnCar(String licensePlate) {
-        Rental rental = findActiveRentalByLicensePlate(licensePlate);
-
+    public void returnCar(Rental rental) {
         if (rental == null) {
-            throw new IllegalArgumentException(
-                "No active rental found for license plate: " + licensePlate
-            );
+            throw new IllegalArgumentException("Rental not found.");
+        }
+        if (!rental.isActive()) {
+            throw new IllegalArgumentException("No active rental found for license plate: " + rental.getCar().getLicensePlate());
         }
 
         rental.deactivate();

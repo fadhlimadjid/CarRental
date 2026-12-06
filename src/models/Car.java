@@ -1,5 +1,6 @@
 package models;
 
+import utils.ConsoleUtil;
 import utils.CurrencyUtil;
 
 public class Car {
@@ -36,6 +37,10 @@ public class Car {
         this.available = true;
     }
 
+    public String getCategory() {
+        return "Unknown";
+    }
+
     public String getBrand() {
         return brand;
     }
@@ -65,9 +70,20 @@ public class Car {
     }
 
     public void displayInfo() {
-        System.out.println(brand + " " + model);
-        System.out.println("License Plate: " + licensePlate);
-        System.out.println("Rental (per day): " + CurrencyUtil.formatRupiah(rentalRate));
-        System.out.println("Available: " + (available ? "Yes" : "No"));
+        ConsoleUtil.PrintlnWithSpacing(brand + " " + model);
+        ConsoleUtil.PrintlnWithSpacing("-------------------------------------------");
+        ConsoleUtil.PrintlnWithSpacing("Kategori: " + getCategory());
+        ConsoleUtil.PrintlnWithSpacing("Nomor Polisi: " + licensePlate);
+        ConsoleUtil.PrintlnWithSpacing("Tarif Sewa (per hari): " + CurrencyUtil.formatRupiah(rentalRate));
+        ConsoleUtil.PrintlnWithSpacing("Tersedia: " + (available ? "Ya" : "Tidak"));
+    }
+
+    public void displayInfo(int index) {
+        ConsoleUtil.PrintlnWithSpacing(index + ". " + brand + " " + model);
+        ConsoleUtil.PrintlnWithSpacing("-------------------------------------------");
+        ConsoleUtil.PrintlnWithSpacing("Kategori: " + getCategory());
+        ConsoleUtil.PrintlnWithSpacing("Nomor Polisi: " + licensePlate);
+        ConsoleUtil.PrintlnWithSpacing("Tarif Sewa (per hari): " + CurrencyUtil.formatRupiah(rentalRate));
+        ConsoleUtil.PrintlnWithSpacing("Tersedia: " + (available ? "Ya" : "Tidak"));
     }
 }

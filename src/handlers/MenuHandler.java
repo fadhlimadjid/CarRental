@@ -1,14 +1,27 @@
 package handlers;
 
+import services.CarService;
+import services.RentalService;
 import utils.ConsoleUtil;
+import views.CarView;
 import views.IntroductionView;
 import views.MainMenuView;
+import views.RentCarView;
+import views.RentalHistoryView;
+import views.ReturnCarView;
 
 public class MenuHandler {
 
     private final ConsoleUtil console;
-    private final MainMenuView mainMenuView;
     private final IntroductionView introductionView;
+    private final MainMenuView mainMenuView;
+    private final CarView carView;
+    private final RentCarView rentCarView;
+    private final ReturnCarView returnCarView;
+    private final RentalHistoryView rentalHistoryView;
+
+    private final CarService carService;
+    private final RentalService rentalService;
 
     public MenuHandler(ConsoleUtil console) {
         if (console == null) {
@@ -16,34 +29,45 @@ public class MenuHandler {
         }
 
         this.console = console;
-        this.mainMenuView = new MainMenuView();
         this.introductionView = new IntroductionView();
+        this.mainMenuView = new MainMenuView();
+
+        this.carService = new CarService();
+        this.carService.initializeCars();
+
+        this.rentalService = new RentalService(this.carService);
+
+        this.carView = new CarView(this.carService, this.console);
+        this.rentCarView = new RentCarView(this.carService, this.rentalService, this.console);
+        this.returnCarView = new ReturnCarView(this.rentalService, this.console);
+        this.rentalHistoryView = new RentalHistoryView(this.rentalService, this.console); 
     }
 
     public void run() {
         boolean running = true;
 
-        while (running) {
-            introductionView.display();
-            console.pause("Tekan Enter untuk melanjutkan...");
+        introductionView.display();
+        console.pause("Tekan Enter untuk melanjutkan...");
 
+        while (running) {
             mainMenuView.display();
 
             String choice = console.readLine();
 
             switch (choice) {
                 case "1" ->
-                    showNotImplemented("Katalog Mobil");
+                    carView.display();
                 case "2" ->
-                    showNotImplemented("Sewa Mobil");
+                    rentCarView.display();
                 case "3" ->
-                    showNotImplemented("Kembalikan Mobil");
+                    returnCarView.display();
                 case "4" ->
-                    showNotImplemented("Riwayat Sewa");
+                    rentalHistoryView.display();
                 case "0" ->
                     running = false;
                 default -> {
-                    System.out.println("Pilihan tidak valid. Silakan coba lagi.");
+                    System.out.println();
+                    ConsoleUtil.PrintlnWithSpacing("Pilihan tidak valid. Silakan coba lagi.");
                     console.pause("Tekan Enter untuk melanjutkan...");
                 }
             }
@@ -51,11 +75,5 @@ public class MenuHandler {
 
         System.out.println();
         System.out.println("Terima kasih telah menggunakan Sistem Sewa Mobil!");
-    }
-
-    private void showNotImplemented(String featureName) {
-        System.out.println();
-        System.out.println(featureName + " belum diimplementasikan.");
-        console.pause("Tekan Enter untuk kembali ke menu utama...");
     }
 }

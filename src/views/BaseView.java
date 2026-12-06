@@ -13,20 +13,20 @@ public class BaseView {
         clearScreen();
 
         System.out.println("===========================================================================");
-        System.out.println("                          CAR RENTAL SYSTEM");
+        System.out.println("                   SISTEM MANAJEMEN PENYEWAAN MOBIL");
         System.out.println("===========================================================================");
         System.out.println();
-        ConsoleUtil.PrintWithSpacing("Mata Kuliah      : Pemrograman Berorientasi Objek ");
-        ConsoleUtil.PrintWithSpacing("Kelas            : IF504");
-        ConsoleUtil.PrintWithSpacing("Prodi            : PJJ Informatika");
-        ConsoleUtil.PrintWithSpacing("Dosen            : Andi Asvin M. Suradi, S.Kom., M.T.");
-        ConsoleUtil.PrintWithSpacing("Nama Mahasiswa   : Muhammad Fadhli Majid - 250401010080");
+        ConsoleUtil.PrintlnWithSpacing("Mata Kuliah      : Pemrograman Berorientasi Objek ");
+        ConsoleUtil.PrintlnWithSpacing("Kelas            : IF504");
+        ConsoleUtil.PrintlnWithSpacing("Prodi            : PJJ Informatika");
+        ConsoleUtil.PrintlnWithSpacing("Dosen            : Andi Asvin M. Suradi, S.Kom., M.T.");
+        ConsoleUtil.PrintlnWithSpacing("Nama Mahasiswa   : Muhammad Fadhli Majid - 250401010080");
         System.out.println();
         System.out.println("===========================================================================");
         System.out.println();
 
         if (pageTitle != null && !pageTitle.isBlank()) {
-            ConsoleUtil.PrintWithSpacing(pageTitle.toUpperCase());
+            ConsoleUtil.PrintlnWithSpacing(pageTitle.toUpperCase());
             System.out.println();
             System.out.println("===========================================================================");
             System.out.println();

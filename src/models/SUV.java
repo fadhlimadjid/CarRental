@@ -15,8 +15,7 @@ public class SUV extends Car {
     }
 
     @Override
-    public void displayInfo() {
-        super.displayInfo();
-        System.out.println("Category: " + CATEGORY);
+    public String getCategory() {
+        return CATEGORY;
     }
 }

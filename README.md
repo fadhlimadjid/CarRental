@@ -17,9 +17,25 @@ Aplikasi ini digunakan untuk mengelola proses penyewaan mobil melalui antarmuka 
 - Object-Oriented Programming (OOP)
 - Java Collections (`ArrayList`)
 
+## Persyaratan
+
+- JDK 19 atau lebih baru.
+- GNU Make.
+
 ## Menjalankan Aplikasi
 
-Aplikasi dijalankan melalui terminal menggunakan Java.
+Jalankan perintah berikut dari direktori utama project:
+
+```bash
+make run
+```
+
+Perintah lainnya:
+
+```bash
+make build  # Kompilasi aplikasi
+make clean  # Menghapus hasil kompilasi
+```
 
 Data mobil dan transaksi penyewaan disimpan sementara di dalam memori selama aplikasi berjalan.
 
@@ -27,10 +43,14 @@ Data mobil dan transaksi penyewaan disimpan sementara di dalam memori selama apl
 
 ```text
 src/
+├── handlers/
 ├── models/
 ├── services/
-├── views/
-├── handlers/
 ├── utils/
+├── views/
 └── Main.java
+
+dist/       # Hasil kompilasi
+Makefile
+README.md
 ```

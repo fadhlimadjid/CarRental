@@ -15,6 +15,10 @@ public class ConsoleUtil {
     }
 
     public static void PrintWithSpacing(String content) {
+        System.out.print("  " + content);
+    }
+
+    public static void PrintlnWithSpacing(String content) {
         System.out.println("  " + content);
     }
 
@@ -23,7 +27,7 @@ public class ConsoleUtil {
     }
 
     public void pause(String message) {
-        System.out.print(message);
+        PrintWithSpacing(message);
         scanner.nextLine();
     }
 }
