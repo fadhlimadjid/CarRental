@@ -46,8 +46,7 @@ public class RentalService {
         String normalizedPlate = licensePlate.trim().toUpperCase();
 
         for (Rental rental : rentals) {
-            if (rental.isActive()
-                    && rental.getCar().getLicensePlate().equals(normalizedPlate)) {
+            if (rental.isActive() && rental.getCar().getLicensePlate().equals(normalizedPlate)) {
                 return rental;
             }
         }

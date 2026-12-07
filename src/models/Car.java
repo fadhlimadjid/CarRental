@@ -11,14 +11,6 @@ public class Car {
     private double rentalRate;
     private boolean available;
 
-    private double validateRentalRate(double rentalRate) {
-        if (rentalRate < 0) {
-            throw new IllegalArgumentException("Rental cost cannot be negative.");
-        }
-
-        return rentalRate;
-    }
-
     public Car(String brand, String model, double rentalRate, String licensePlate) {
         if (brand == null || brand.trim().isEmpty()) {
             throw new IllegalArgumentException("Brand cannot be null or empty.");
@@ -35,6 +27,14 @@ public class Car {
         this.rentalRate = validateRentalRate(rentalRate);
         this.licensePlate = licensePlate.trim().toUpperCase();
         this.available = true;
+    }
+
+    private double validateRentalRate(double rentalRate) {
+        if (rentalRate < 0) {
+            throw new IllegalArgumentException("Rental cost cannot be negative.");
+        }
+
+        return rentalRate;
     }
 
     public String getCategory() {

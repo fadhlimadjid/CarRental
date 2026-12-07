@@ -13,6 +13,7 @@ import views.ReturnCarView;
 public class MenuHandler {
 
     private final ConsoleUtil console;
+
     private final IntroductionView introductionView;
     private final MainMenuView mainMenuView;
     private final CarView carView;
@@ -40,7 +41,7 @@ public class MenuHandler {
         this.carView = new CarView(this.carService, this.console);
         this.rentCarView = new RentCarView(this.carService, this.rentalService, this.console);
         this.returnCarView = new ReturnCarView(this.rentalService, this.console);
-        this.rentalHistoryView = new RentalHistoryView(this.rentalService, this.console); 
+        this.rentalHistoryView = new RentalHistoryView(this.rentalService, this.console);
     }
 
     public void run() {
